@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : page d'import des enseignements.
+Envoi du fichier .ics et résultat de l'import (cours ajoutés ou modifiés).
+*/
+
+?>
 <!doctype html>
 <html lang="fr">
 <head>

@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : page Générer votre rapport.
+Choix de la période et du format (Word ou CSV) du rapport d'activités.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

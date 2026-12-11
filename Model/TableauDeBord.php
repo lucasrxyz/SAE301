@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : modèle du tableau de bord.
+Calcule les effectifs, les statuts et les activités d'un périmètre sur une période.
+*/
+
 // Requêtes du tableau de bord : effectifs, statuts et activités d'un périmètre sur une période
 class TableauDeBord
 {

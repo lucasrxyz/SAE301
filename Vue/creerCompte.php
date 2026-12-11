@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : formulaire de création de compte.
+Choix du personnel et saisie de l'identifiant et du mot de passe.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

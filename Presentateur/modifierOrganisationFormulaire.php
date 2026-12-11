@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de la modification de l'organisation (RH et administrateur).
+Ajoute ou modifie un département ou un groupe.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Organisation.php';

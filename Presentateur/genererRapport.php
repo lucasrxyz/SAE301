@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur du rapport d'activités.
+Récupère les activités de la personne sur une période et produit le rapport (Word ou CSV).
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Personnel.php';

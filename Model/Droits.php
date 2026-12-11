@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : gestion des droits.
+Dit si la personne connectée peut faire une action selon son rôle, et calcule son périmètre.
+*/
+
 // Tous les droits du site sont centralisés dans cette classe
 class Droits
 {

@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : formulaire de déclaration d'activité.
+Choix individuelle / collective, champs de l'activité et liste des collaborateurs à cocher.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

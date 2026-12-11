@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de l'ajout d'un rattachement (RH et administrateur).
+Rattache un personnel à un groupe ou un département à partir d'une date.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Personnel.php';

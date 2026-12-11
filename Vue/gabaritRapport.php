@@ -1,4 +1,9 @@
 <?php
+/*
+Vue : gabarit du rapport d'activités (modèle HCERES).
+Contenu du fichier Word produit par la page Générer votre rapport.
+*/
+
     // Sections du rapport : titre => catégorie de TypeActivite ('' si aucune donnée en base)
     $sections = [
         '1.3 Enseignement' => 'Enseignement',

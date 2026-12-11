@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : formulaire de modification de l'organisation.
+Ajout ou modification d'un département ou d'un groupe.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

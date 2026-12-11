@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de la liste du personnel.
+Recherche les personnels (par nom ou tous) dans le périmètre de l'utilisateur.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Personnel.php';

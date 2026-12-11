@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : modèle des enseignements.
+Lit un fichier .ics et enregistre les cours comme activités de type Cours.
+*/
+
 // Lecture d'un fichier ICS et enregistrement des cours (activités de type Cours)
 class Enseignement
 {

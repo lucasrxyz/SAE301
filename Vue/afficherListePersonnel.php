@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : liste du personnel.
+Formulaire de recherche et tableau des personnels, avec un lien vers leur fiche.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
