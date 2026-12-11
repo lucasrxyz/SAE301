@@ -20,3 +20,5 @@
 /fuel/app/cache/*/*
 /fuel/app/config/crypt.php
 Model/config.php
+liquibase.properties
+liquibase_libs/
