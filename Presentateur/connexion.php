@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de la connexion.
+Vérifie l'identifiant et le mot de passe, puis remplit la session avec les rôles.
+*/
+
 // Ouvre la session et charge les droits
 session_start();
 require_once __DIR__ . '/../Model/Droits.php';

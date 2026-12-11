@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : vérification de la connexion, incluse au début des présentateurs.
+Renvoie vers la connexion si personne n'est connecté, puis charge la base et les droits.
+*/
+
 // Ouvre la session si ce n'est pas déjà fait
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

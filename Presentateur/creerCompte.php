@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de la création de compte (RH et administrateur).
+Crée un compte de connexion pour un personnel qui n'en a pas.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 

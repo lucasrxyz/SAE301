@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : formulaire d'ajout d'un rattachement.
+Choix du personnel, du groupe ou du département, et de la date de début.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

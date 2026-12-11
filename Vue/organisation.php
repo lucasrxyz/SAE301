@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : page Organisation.
+Affiche les départements, les groupes et leurs membres à la date choisie.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de l'import des enseignements.
+Reçoit le fichier .ics de la personne connectée et enregistre ses cours.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Enseignement.php';

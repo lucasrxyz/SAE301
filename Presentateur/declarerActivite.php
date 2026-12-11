@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de la déclaration d'activité.
+Gère le choix individuelle / collective, les filtres de collaborateurs et l'enregistrement.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Personnel.php';

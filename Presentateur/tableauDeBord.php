@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur du tableau de bord.
+Lit le périmètre et la période choisis, puis demande les chiffres au modèle.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Organisation.php';

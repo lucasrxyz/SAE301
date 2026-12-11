@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : modèle des publications.
+Récupère les publications sur HAL et les enregistre comme activités.
+*/
+
 // Publications récupérées sur HAL et enregistrées comme activités
 class Publication
 {

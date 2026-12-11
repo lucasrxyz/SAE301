@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de la fiche d'un personnel.
+Récupère ses informations, ses statuts, ses rattachements et ses activités.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Personnel.php';

@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de l'ajout d'un personnel (RH et administrateur).
+Vérifie le formulaire puis enregistre le nouveau personnel.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Personnel.php';

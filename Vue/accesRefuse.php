@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : page Accès refusé.
+Affiche un message quand l'utilisateur n'a pas le droit d'ouvrir une page.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

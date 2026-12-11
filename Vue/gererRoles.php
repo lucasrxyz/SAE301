@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : page de gestion des rôles.
+Liste des comptes avec leurs rôles, et formulaire pour en ajouter ou en retirer.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

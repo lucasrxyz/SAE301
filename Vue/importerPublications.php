@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : page d'import des publications HAL.
+Choix du personnel et résultat de l'import.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

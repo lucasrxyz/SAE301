@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : page de connexion.
+Formulaire identifiant / mot de passe, avec le message d'erreur s'il y en a un.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

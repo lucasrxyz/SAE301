@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de Mes participations.
+Permet d'accepter ou de refuser une activité collective et montre les réponses au porteur.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 

@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : formulaire d'ajout d'un personnel.
+Saisie du nom, du prénom, du statut et des dates.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
