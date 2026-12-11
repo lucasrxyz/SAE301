@@ -83,6 +83,10 @@ switch ($page) {
         require __DIR__ . '/Presentateur/importerPublications.php';
         break;
 
+    case 'importerBibtex':
+        require __DIR__ . '/Presentateur/importerBibtex.php';
+        break;
+
     case 'creerCompte':
         require __DIR__ . '/Presentateur/creerCompte.php';
         break;
