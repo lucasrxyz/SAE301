@@ -130,7 +130,7 @@ class Activite
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Activités pendant une période, rangées par catégorie, pour le rapport
+    // Activités pendant une période, rangées par catégorie, pour le rapport (participations en attente comprises, refusées exclues)
     public function surPeriodeParCategorie($idPersonnel, $dateDebut, $dateFin)
     {
         $requete = $this->pdo->prepare(
@@ -140,7 +140,7 @@ class Activite
             FROM Activite
             JOIN TypeActivite ON TypeActivite.id_type = Activite.id_type
             WHERE Activite.id_personnel = ?
-            AND (Activite.id_activite_principale IS NULL OR Activite.confirme = TRUE)
+            AND (Activite.confirme IS NULL OR Activite.confirme = TRUE)
             AND Activite.date_debut <= ?
             AND (Activite.date_fin IS NULL OR Activite.date_fin >= ?)
             ORDER BY TypeActivite.categorie, Activite.date_debut");

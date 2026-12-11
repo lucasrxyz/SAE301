@@ -1,7 +1,7 @@
 <?php
 /*
 Vue : page Générer votre rapport.
-Choix de la période et du format (Word ou CSV) du rapport d'activités.
+Choix de la période, du format (Word, CSV ou LaTeX) et des sections du rapport d'activités.
 */
 
 ?>
@@ -30,14 +30,26 @@ Choix de la période et du format (Word ou CSV) du rapport d'activités.
             <!-- Formulaire : format + période du rapport -->
             <form action="index.php?page=genererRapport" method="post" class="formulaire-vertical">
 
-                <!-- Format de sortie : les valeurs doivent correspondre aux tests du Model
-                 ('csv' et 'word') -->
+                <!-- Format de sortie : les valeurs doivent correspondre aux tests du Présentateur
+                 ('csv', 'word' et 'latex') -->
                 <label for="formatRapport">Selectionnez le format désiré</label>
                 <select id="formatRapport" name="formatRapport" required>
                     <option value="">-- Choisir un format --</option>
-                    <option value="csv">Format CSV</option>
-                    <option value="word">Format WORD (.doc)</option>
+                    <option value="csv" <?= $format === 'csv' ? 'selected' : '' ?>>Format CSV</option>
+                    <option value="word" <?= $format === 'word' ? 'selected' : '' ?>>Format WORD (.doc)</option>
+                    <option value="latex" <?= $format === 'latex' ? 'selected' : '' ?>>Format LaTeX (.tex)</option>
                 </select>
+
+                <!-- Sections à mettre dans le rapport : toutes cochées par défaut -->
+                <fieldset>
+                    <legend>Sections du rapport</legend>
+                    <?php foreach ($sectionsRapport as $code => $titreSection): ?>
+                        <label class="case-a-cocher">
+                            <input type="checkbox" name="sections[]" value="<?= htmlspecialchars($code) ?>" <?= in_array($code, $sectionsChoisies) ? 'checked' : '' ?>>
+                            <?= htmlspecialchars($titreSection) ?>
+                        </label>
+                    <?php endforeach; ?>
+                </fieldset>
 
                 <!-- Période : date + heure. Les valeurs saisies sont
                      réaffichées si la page se recharge (ex. après une erreur) -->

@@ -59,7 +59,7 @@ class TableauDeBord
         return $effectifsParStatut;
     }
 
-    // Activités par catégorie : une activité partagée compte une fois, et une participation seulement si elle est confirmée
+    // Activités par catégorie : une activité partagée compte une fois, et une participation compte tant qu'elle n'est pas refusée
     public function activitesParCategorie()
     {
         $requete = $this->pdo->prepare("SELECT TypeActivite.categorie, COUNT(DISTINCT COALESCE(Activite.id_activite_principale, Activite.id_activite)) AS nombre
@@ -67,7 +67,7 @@ class TableauDeBord
             JOIN TypeActivite ON TypeActivite.id_type = Activite.id_type
             JOIN Rattachement ON Rattachement.id_personnel = Activite.id_personnel
             LEFT JOIN Groupe ON Groupe.id_groupe = Rattachement.id_groupe
-            WHERE (Activite.id_activite_principale IS NULL OR Activite.confirme = TRUE)
+            WHERE (Activite.confirme IS NULL OR Activite.confirme = TRUE)
             AND Activite.date_debut::date <= :fin
             AND (Activite.date_fin >= :debut OR Activite.date_fin IS NULL)" . $this->filtre . "
             GROUP BY TypeActivite.categorie");
