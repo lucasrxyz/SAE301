@@ -29,6 +29,7 @@ Chaque lien ne s'affiche que si la personne a le droit correspondant.
         <?php if ($peutGererPersonnel): ?>
             <li><a href="index.php?page=creerCompte">Créer un compte</a></li>
             <li><a href="index.php?page=importerPublications">Importer des publications</a></li>
+            <li><a href="index.php?page=importerBibtex">Importer des publications BibTeX</a></li>
         <?php endif; ?>
         <?php if ($peutGererRoles): ?>
             <li><a href="index.php?page=gererRoles">Rôles</a></li>
