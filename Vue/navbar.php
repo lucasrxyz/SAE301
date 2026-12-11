@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : barre de navigation, incluse dans toutes les pages.
+Chaque lien ne s'affiche que si la personne a le droit correspondant.
+*/
+
+?>
 <nav class="navbar">
     <a href="index.php" class="navbar-logo">
         <img src="Vue/images/logo-uphf.png" alt="Université Polytechnique Hauts-de-France">

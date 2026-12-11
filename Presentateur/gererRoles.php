@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de la gestion des rôles (administrateur).
+Ajoute ou retire un rôle à un compte.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 

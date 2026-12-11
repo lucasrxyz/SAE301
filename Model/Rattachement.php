@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : modèle des rattachements.
+Gère le rattachement historisé d'un personnel à un groupe ou un département.
+*/
+
 // Requêtes sur les rattachements d'un personnel à un groupe ou un département
 class Rattachement
 {

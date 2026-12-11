@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : configuration de la base de données.
+Crée la connexion $pdo vers Supabase et la fonction formaterDate() utilisée partout.
+*/
+
 // Adresse et informations de connexion à la base Supabase
 $hoteDirect = 'db.juleatlpngxjdveccilz.supabase.co';
 $port = '5432';
