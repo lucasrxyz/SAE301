@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : déconnexion.
+Vide la session, supprime son cookie et renvoie vers la page de connexion.
+*/
+
 // Ouvre la session pour pouvoir la vider
 session_start();
 $_SESSION = [];

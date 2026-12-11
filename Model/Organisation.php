@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : modèle de l'organisation.
+Lit, ajoute et modifie les départements et les groupes du laboratoire.
+*/
+
 // Requêtes sur les départements et les groupes
 class Organisation
 {

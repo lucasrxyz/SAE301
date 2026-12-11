@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : page Mes participations.
+Activités collectives à accepter ou refuser, et réponses aux activités dont on est porteur.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

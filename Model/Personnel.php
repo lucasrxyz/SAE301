@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : modèle des personnels.
+Ajoute, cherche et modifie les personnels, avec l'historique de leurs statuts et de leurs noms.
+*/
+
 // Requêtes sur les personnels, leurs statuts et leurs noms
 class Personnel
 {

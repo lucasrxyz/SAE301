@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : modèle des activités.
+Ajoute, lit et trie les activités (individuelles et collectives), les participations et les types d'activité.
+*/
+
 // Requêtes sur les activités, les participations et les types d'activité
 class Activite
 {

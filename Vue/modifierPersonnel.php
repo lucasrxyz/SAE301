@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : formulaire de modification d'un personnel.
+Changement de statut, de nom, ou enregistrement du départ.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

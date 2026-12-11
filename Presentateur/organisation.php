@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : présentateur de la page Organisation.
+Récupère les départements, les groupes et leurs membres à une date choisie.
+*/
+
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Organisation.php';

@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : modèle des comptes.
+Vérifie la connexion, crée les comptes et gère les rôles attribués à chaque compte.
+*/
+
 // Requêtes sur les comptes de connexion et leurs rôles
 class Compte
 {

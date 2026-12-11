@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : tableau de bord.
+Choix du périmètre et de la période, puis affichage des effectifs et des activités.
+*/
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

@@ -1,4 +1,9 @@
 <?php
+/*
+Rôle : routeur du site (point d'entrée unique).
+Toutes les pages passent par index.php?page=... ; il appelle le présentateur demandé.
+*/
+
 // Routeur : toutes les pages passent par index.php?page=...
 // Il regarde la page demandée et appelle le présentateur correspondant
 $page = $_GET['page'] ?? null;

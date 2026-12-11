@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : page Groupes par période.
+Formulaire de dates et liste des groupes actifs sur cette période.
+*/
+
+?>
 <!doctype html>
 <html lang="fr">
     <head>

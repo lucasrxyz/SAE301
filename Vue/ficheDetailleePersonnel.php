@@ -1,3 +1,10 @@
+<?php
+/*
+Vue : fiche détaillée d'un personnel.
+Affiche ses informations, ses statuts, ses rattachements et ses activités.
+*/
+
+?>
 <!doctype html>
 <html lang="fr">
 <head>
