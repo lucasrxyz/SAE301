@@ -33,7 +33,7 @@ Choix du personnel et résultat de l'import.
             <?php endif; ?>
 
             <?php // Choix du personnel, parmi ceux qui ont un IdHAL ?>
-            <?php if ($personnels): ?>
+            <?php if ($campagneOuverte && $personnels): ?>
                 <form action="" method="post" class="formulaire-vertical">
                     <label for="id_personnel">Personnel (IdHAL renseigné)</label>
                     <select name="id_personnel" id="id_personnel" required>
@@ -47,7 +47,7 @@ Choix du personnel et résultat de l'import.
 
                     <button type="submit" name="apercu">Afficher l'aperçu</button>
                 </form>
-            <?php else: ?>
+            <?php elseif ($campagneOuverte): ?>
                 <p>Aucun personnel n'a d'IdHAL renseigné.</p>
             <?php endif; ?>
         </section>

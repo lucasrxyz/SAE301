@@ -87,6 +87,10 @@ switch ($page) {
         require __DIR__ . '/Presentateur/importerBibtex.php';
         break;
 
+    case 'gererCampagnes':
+        require __DIR__ . '/Presentateur/gererCampagnes.php';
+        break;
+
     case 'creerCompte':
         require __DIR__ . '/Presentateur/creerCompte.php';
         break;

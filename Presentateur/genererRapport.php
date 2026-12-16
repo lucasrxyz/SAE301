@@ -9,6 +9,7 @@ avec seulement les sections choisies.
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Personnel.php';
 require_once __DIR__ . '/../Model/Rattachement.php';
+require_once __DIR__ . '/../Model/Campagne.php';
 
 // Seuls les utilisateurs ayant ce droit peuvent générer leur rapport
 Droits::exiger('declarer_activite');
@@ -16,6 +17,8 @@ Droits::exiger('declarer_activite');
 $personnelModele = new Personnel($pdo);
 $rattachementModele = new Rattachement($pdo);
 $activiteModele = new Activite($pdo);
+$campagneModele = new Campagne($pdo);
+$campagnes = $campagneModele->lister();
 
 // Sections du rapport : code => titre affiché
 $sectionsRapport = [
@@ -53,6 +56,7 @@ $categoriesSections = [
 
 // Valeurs par défaut : utilisées par la Vue au premier affichage (toutes les sections cochées)
 $erreurRapport = '';
+$idCampagne = (int) ($_POST['id_campagne'] ?? 0);
 $dateDebut = '';
 $dateFin = '';
 $format = '';
@@ -78,17 +82,22 @@ function echapperLatex($texte)
 if (isset($_POST['enregistrer'])) {
     // Données du formulaire
     $idPersonnel = $_SESSION['id_personnel'];
-    $dateDebut = $_POST['date_debut'] ?? '';
-    $dateFin = $_POST['date_fin'] ?? '';
     $format = $_POST['formatRapport'] ?? '';
+    $campagne = $campagneModele->trouver($idCampagne);
+    if ($campagne) {
+        $dateDebut = $campagne['date_debut'];
+        $dateFin = $campagne['date_fin'];
+    }
 
     // Garde seulement les sections qui existent
     $sectionsChoisies = array_values(array_intersect(array_keys($sectionsRapport), (array) ($_POST['sections'] ?? [])));
 
     if (!in_array($format, ['word', 'csv', 'latex'])) {
         $erreurRapport = 'Veuillez choisir un format valide.';
+    } elseif (!$campagne) {
+        $erreurRapport = 'Veuillez choisir une campagne valide.';
     } elseif ($dateDebut === '' || $dateFin === '' || $dateFin < $dateDebut) {
-        $erreurRapport = 'Veuillez choisir une période valide.';
+        $erreurRapport = 'La période de cette campagne est invalide.';
     } elseif (count($sectionsChoisies) === 0) {
         $erreurRapport = 'Veuillez choisir au moins une section du rapport.';
     } else {

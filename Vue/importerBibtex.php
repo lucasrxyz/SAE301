@@ -27,6 +27,7 @@ Vue : page d'import des publications BibTeX.
             <p class="message-succes"><?= htmlspecialchars($messageImport) ?></p>
         <?php endif; ?>
 
+        <?php if ($campagneOuverte): ?>
         <form method="post" action="index.php?page=importerBibtex" enctype="multipart/form-data">
             <label for="id_personnel"><?= $peutChoisirPersonnel ? 'Personnel' : 'Votre profil' ?></label>
             <select name="id_personnel" id="id_personnel" required <?= $peutChoisirPersonnel ? '' : 'disabled' ?>>
@@ -46,6 +47,7 @@ Vue : page d'import des publications BibTeX.
             <input type="file" name="fichier" id="fichier" accept=".bib" required>
             <button type="submit" name="previsualiser" value="1">Prévisualiser</button>
         </form>
+        <?php endif; ?>
 
         <?php if ($publicationsApercu): ?>
             <h2>Aperçu des publications</h2>
@@ -71,7 +73,7 @@ Vue : page d'import des publications BibTeX.
                 </table>
             </div>
 
-            <?php if ($nbNouvelles > 0): ?>
+            <?php if ($nbNouvelles > 0 && $campagneOuverte): ?>
                 <form method="post" action="index.php?page=importerBibtex">
                     <input type="hidden" name="id_personnel" value="<?= $idPersonnel ?>">
                     <button type="submit" name="importer" value="1">Importer les <?= $nbNouvelles ?> nouvelle(s) publication(s)</button>

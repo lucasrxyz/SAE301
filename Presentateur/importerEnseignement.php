@@ -7,6 +7,7 @@ Reçoit le fichier .ics de la personne connectée et enregistre ses cours.
 // Vérifie que l'utilisateur est connecté
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Enseignement.php';
+require_once __DIR__ . '/../Model/Campagne.php';
 
 // Chaque personnel importe ses propres enseignements
 Droits::exiger('declarer_activite');
@@ -16,9 +17,11 @@ date_default_timezone_set('Europe/Paris');
 
 $activiteModele = new Activite($pdo);
 $enseignementModele = new Enseignement($pdo);
+$campagneModele = new Campagne($pdo);
+$campagneOuverte = $campagneModele->ouverte() !== null;
 
 // Valeurs de départ de la page
-$erreurICS = '';
+$erreurICS = $campagneOuverte ? '' : 'La saisie est fermée : aucune campagne n’est ouverte.';
 $messageImport = '';
 $evenementsApercu = [];
 $idPersonnel = $_SESSION['id_personnel'];
@@ -31,17 +34,16 @@ if (isset($_GET['importe'])) {
 
 // Bouton Prévisualiser : on contrôle le fichier, puis on affiche l'aperçu
 if (isset($_POST['previsualiser'])) {
-    $fichier = $_FILES['fichier'];
-    $extension = strtolower(pathinfo($fichier['name'], PATHINFO_EXTENSION));
-
-    if ($fichier['error'] !== UPLOAD_ERR_OK) {
+    if (!$campagneOuverte) {
+        $erreurICS = 'La saisie est fermée : aucune campagne n’est ouverte.';
+    } elseif (!isset($_FILES['fichier']) || $_FILES['fichier']['error'] !== UPLOAD_ERR_OK) {
         $erreurICS = 'Le fichier ICS n’a pas pu être téléversé.';
-    } elseif ($extension !== 'ics') {
+    } elseif (strtolower(pathinfo($_FILES['fichier']['name'], PATHINFO_EXTENSION)) !== 'ics') {
         $erreurICS = 'Fichier ICS invalide.';
-    } elseif ($fichier['size'] > 5 * 1024 * 1024) {
+    } elseif ($_FILES['fichier']['size'] > 5 * 1024 * 1024) {
         $erreurICS = 'Le fichier ICS ne doit pas dépasser 5 Mo.';
     } else {
-        $evenements = $enseignementModele->lireFichier($fichier['tmp_name']);
+        $evenements = $enseignementModele->lireFichier($_FILES['fichier']['tmp_name']);
 
         if ($enseignementModele->evenementsValides($evenements)) {
             // On garde les événements en session jusqu'au clic sur Importer
@@ -55,8 +57,13 @@ if (isset($_POST['previsualiser'])) {
 
 // Bouton Importer : on enregistre les événements gardés en session
 if (isset($_POST['importer'])) {
-    if (!isset($_SESSION['import_ics']) || $_SESSION['import_ics']['id_personnel'] !== $idPersonnel) {
+    if (!$campagneOuverte) {
+        $erreurICS = 'La saisie est fermée : aucune campagne n’est ouverte.';
+    } elseif (!isset($_SESSION['import_ics']) || $_SESSION['import_ics']['id_personnel'] !== $idPersonnel) {
         $erreurICS = 'Cet aperçu a expiré ou n’est plus disponible. Veuillez recommencer.';
+    } elseif ($campagneModele->ouverte() === null) {
+        $campagneOuverte = false;
+        $erreurICS = 'La saisie est fermée : aucune campagne n’est ouverte.';
     } else {
         // On refait l'analyse au moment de l'import, au cas où la base a changé depuis l'aperçu
         $evenements = $enseignementModele->analyser($idTypeCours, $idPersonnel, $_SESSION['import_ics']['evenements']);

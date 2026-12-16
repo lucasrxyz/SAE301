@@ -8,6 +8,7 @@ Gère le choix individuelle / collective, les filtres de collaborateurs et l'enr
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Personnel.php';
 require_once __DIR__ . '/../Model/Organisation.php';
+require_once __DIR__ . '/../Model/Campagne.php';
 
 // Vérifie le droit de déclarer des activités
 Droits::exiger('declarer_activite');
@@ -15,6 +16,8 @@ Droits::exiger('declarer_activite');
 $activiteModele = new Activite($pdo);
 $personnelModele = new Personnel($pdo);
 $organisationModele = new Organisation($pdo);
+$campagneModele = new Campagne($pdo);
+$campagneOuverte = $campagneModele->ouverte();
 
 // Messages et personne connectée
 $erreurActivite = '';
@@ -70,7 +73,9 @@ if (isset($_POST['enregistrer'])) {
     }
 
     // Contrôle les données : on garde le premier message d'erreur trouvé
-    if ($mode === '') {
+    if ($campagneOuverte === null) {
+        $erreurActivite = 'La saisie est fermée : aucune campagne n’est ouverte.';
+    } elseif ($mode === '') {
         $erreurActivite = 'Veuillez choisir une activité individuelle ou collective.';
     } elseif (!$typeValide) {
         $erreurActivite = 'Veuillez choisir un type d\'activité.';
@@ -83,15 +88,20 @@ if (isset($_POST['enregistrer'])) {
     } elseif ($mode === 'collective' && $collaborateurInvalide) {
         $erreurActivite = 'Un collaborateur choisi n\'existe pas.';
     } else {
-        if ($mode === 'individuelle') {
+        $campagneOuverte = $campagneModele->ouverte();
+        if ($campagneOuverte === null) {
+            $erreurActivite = 'La saisie est fermée : aucune campagne n’est ouverte.';
+        } elseif ($mode === 'individuelle') {
             $activiteModele->declarerIndividuelle($typeactivite, $idPersonnel, $titre, $description, $datedebut, $dateFinEnregistree);
         } else {
             $activiteModele->declarerCollective($typeactivite, $idPersonnel, $titre, $description, $datedebut, $dateFinEnregistree, $collaborateurs);
         }
 
-        // Recharge la page avec le message de réussite
-        header('Location: index.php?page=declarerActivite&enregistree=1');
-        exit;
+        if ($campagneOuverte !== null) {
+            // Recharge la page avec le message de réussite
+            header('Location: index.php?page=declarerActivite&enregistree=1');
+            exit;
+        }
     }
 }
 

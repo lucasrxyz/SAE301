@@ -32,7 +32,17 @@ Choix individuelle / collective, champs de l'activité et liste des collaborateu
                 <p class="message-succes">L'activité a été enregistrée.</p>
             <?php endif; ?>
 
+            <?php if ($campagneOuverte !== null): ?>
+                <p class="aide">
+                    Campagne ouverte : <?= htmlspecialchars($campagneOuverte['nom']) ?>
+                    (<?= date('d/m/Y', strtotime($campagneOuverte['date_debut'])) ?> – <?= date('d/m/Y', strtotime($campagneOuverte['date_fin'])) ?>)
+                </p>
+            <?php else: ?>
+                <p class="message-erreur">La saisie est fermée : aucune campagne n’est ouverte.</p>
+            <?php endif; ?>
+
             <?php // Choix : individuelle ou collective ?>
+            <?php if ($campagneOuverte !== null): ?>
             <form action="index.php?page=declarerActivite" method="post" class="formulaire-vertical">
                 <p class="aide">Cette activité est-elle individuelle ou collective ?</p>
                 <button type="submit" name="mode" value="individuelle" <?= $mode !== 'individuelle' ? 'class="bouton-secondaire"' : '' ?>>Individuelle</button>
@@ -131,6 +141,7 @@ Choix individuelle / collective, champs de l'activité et liste des collaborateu
 
                 <button type="submit" name="enregistrer">Enregistrer l'activité</button>
             </form>
+            <?php endif; ?>
             <?php endif; ?>
         </section>
 

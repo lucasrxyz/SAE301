@@ -51,13 +51,18 @@ Choix de la période, du format (Word, CSV ou LaTeX) et des sections du rapport 
                     <?php endforeach; ?>
                 </fieldset>
 
-                <!-- Période : date + heure. Les valeurs saisies sont
-                     réaffichées si la page se recharge (ex. après une erreur) -->
-                    <label for="date_debut">--SPRINT3-- Début de campagne</label>
-                    <input type="datetime-local" name="date_debut" id="date_debut" value="<?= htmlspecialchars($dateDebut) ?>" required>
-
-                    <label for="date_fin">--SPRINT3-- Clôture de campagne</label>
-                    <input type="datetime-local" name="date_fin" id="date_fin" value="<?= htmlspecialchars($dateFin) ?>" required>
+                <label for="id_campagne">Campagne de référence</label>
+                <select id="id_campagne" name="id_campagne" required>
+                    <option value="">-- Choisir une campagne --</option>
+                    <?php foreach ($campagnes as $campagne): ?>
+                        <option value="<?= (int) $campagne['id_campagne'] ?>" <?= $idCampagne === (int) $campagne['id_campagne'] ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($campagne['nom'] . ' (' . date('d/m/Y', strtotime($campagne['date_debut'])) . ' – ' . date('d/m/Y', strtotime($campagne['date_fin'])) . ')') ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <?php if (!$campagnes): ?>
+                    <p class="aide">Aucune campagne n’est disponible pour générer un rapport.</p>
+                <?php endif; ?>
                     
                     <!-- name="enregistrer" : c'est ce que le Model teste avec isset() -->
                 <button type="submit" name="enregistrer">Générer mon rapport</button>

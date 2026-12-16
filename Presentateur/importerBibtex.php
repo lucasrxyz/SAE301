@@ -6,11 +6,14 @@ Rôle : présentateur de l'import des publications depuis un fichier BibTeX.
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Personnel.php';
 require_once __DIR__ . '/../Model/importerBibtex.php';
+require_once __DIR__ . '/../Model/Campagne.php';
 
 Droits::exiger('declarer_activite');
 
 $personnelModele = new Personnel($pdo);
 $bibtexModele = new ImporterBibtex($pdo);
+$campagneModele = new Campagne($pdo);
+$campagneOuverte = $campagneModele->ouverte() !== null;
 $peutChoisirPersonnel = Droits::verifier('gerer_personnel');
 if ($peutChoisirPersonnel) {
     $personnels = $personnelModele->lister(Droits::perimetre($pdo), 'tous', '');
@@ -22,7 +25,7 @@ $idsPersonnels = array_map('intval', array_column($personnels, 'id'));
 $idPersonnel = $peutChoisirPersonnel
     ? (int) ($_POST['id_personnel'] ?? 0)
     : (int) $_SESSION['id_personnel'];
-$erreurBibtex = '';
+$erreurBibtex = $campagneOuverte ? '' : 'La saisie est fermée : aucune campagne n’est ouverte.';
 $messageAucunPersonnel = $peutChoisirPersonnel
     ? 'Aucun personnel n’est disponible pour l’import.'
     : 'Aucun profil personnel n’est associé à votre compte.';
@@ -42,7 +45,9 @@ if (isset($_GET['importe'])) {
 if (isset($_POST['previsualiser'])) {
     unset($_SESSION['import_bibtex']);
 
-    if (!$idsPersonnels) {
+    if (!$campagneOuverte) {
+        $erreurBibtex = 'La saisie est fermée : aucune campagne n’est ouverte.';
+    } elseif (!$idsPersonnels) {
         $erreurBibtex = $messageAucunPersonnel;
     } elseif (!in_array($idPersonnel, $idsPersonnels, true)) {
         $erreurBibtex = 'Veuillez choisir un personnel.';
@@ -77,12 +82,17 @@ if (isset($_POST['previsualiser'])) {
 
 if (isset($_POST['importer'])) {
     $importEnSession = $_SESSION['import_bibtex'] ?? null;
-    if (
+    if (!$campagneOuverte) {
+        $erreurBibtex = 'La saisie est fermée : aucune campagne n’est ouverte.';
+    } elseif (
         !is_array($importEnSession)
         || (int) ($importEnSession['id_personnel'] ?? 0) !== $idPersonnel
         || !in_array($idPersonnel, $idsPersonnels, true)
     ) {
         $erreurBibtex = 'Cet aperçu a expiré ou n’est plus disponible. Veuillez recommencer.';
+    } elseif ($campagneModele->ouverte() === null) {
+        $campagneOuverte = false;
+        $erreurBibtex = 'La saisie est fermée : aucune campagne n’est ouverte.';
     } else {
         $resultat = $bibtexModele->importer($importEnSession['publications'], $idPersonnel);
         unset($_SESSION['import_bibtex']);

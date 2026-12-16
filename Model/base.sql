@@ -4,6 +4,7 @@ DROP TABLE IF EXISTS Participation CASCADE;
 DROP TABLE IF EXISTS Activite_Champ CASCADE;
 DROP TABLE IF EXISTS TypeActivite_Champ CASCADE;
 DROP TABLE IF EXISTS Activite CASCADE;
+DROP TABLE IF EXISTS Campagne CASCADE;
 DROP TABLE IF EXISTS TypeActivite CASCADE;
 DROP TABLE IF EXISTS Rattachement CASCADE;
 DROP TABLE IF EXISTS Groupe CASCADE;
@@ -133,6 +134,19 @@ CREATE TABLE TypeActivite (
     categorie varchar(100) NOT NULL,
     nom_type varchar(100) NOT NULL UNIQUE
 );
+
+CREATE TABLE Campagne (
+    id_campagne serial PRIMARY KEY,
+    nom varchar(100) NOT NULL,
+    date_debut DATE NOT NULL,
+    date_fin DATE NOT NULL,
+    statut varchar(10) NOT NULL DEFAULT 'fermé'
+        CHECK (statut IN ('ouvert', 'fermé')),
+    CHECK (date_fin >= date_debut)
+);
+CREATE UNIQUE INDEX campagne_une_ouverte
+    ON Campagne (statut)
+    WHERE statut = 'ouvert';
 
 -- ===============================
 -- TABLE "Activite"
