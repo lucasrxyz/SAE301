@@ -98,7 +98,7 @@ CREATE TABLE Groupe (
 );
 --rollback DROP TABLE Groupe;
 
---changeset aissa:9
+--changeset lucas:9
 -- Rattachement d'un personnel à un groupe ou un département
 CREATE TABLE Rattachement (
     id serial PRIMARY KEY,
