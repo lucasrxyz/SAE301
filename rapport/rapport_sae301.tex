@@ -25,6 +25,8 @@
 \usepackage{float}               % pour bloquer une image à sa place avec [H]
 \usepackage[table]{xcolor}       % couleurs (et couleurs dans les tableaux)
 \renewcommand{\arraystretch}{1.4} % lignes de tableau un peu plus hautes
+\usepackage{pgfplots}            % graphiques (burndown, vélocité) dessinés dans le .tex
+\pgfplotsset{compat=1.18}
 
 % ---------- Couleurs du rapport ----------
 \definecolor{bleu}{HTML}{1F4E78}   % bleu principal (titres, en-têtes de tableaux)
@@ -40,7 +42,7 @@
 \pagestyle{fancy}
 \fancyhf{}                                    % on vide l'en-tête par défaut
 \lhead{\small SAÉ 3.01 -- Gestion scientifiques} % texte en haut à gauche
-\rhead{\small Rapport provisoire -- Sprint 1}   % texte en haut à droite
+\rhead{\small Rapport provisoire -- Sprint 2}   % texte en haut à droite
 \cfoot{\thepage}                              % numéro de page en bas au centre
 
 % ---------- Liens cliquables sans cadre rouge ----------
@@ -73,7 +75,7 @@ IUT de Maubeuge -- Université Polytechnique Hauts-de-France
 {\color{bleu}\rule{\textwidth}{1.5pt}}          % trait bleu
 
 \vspace{1cm}
-{\Large Rapport provisoire -- fin du Sprint 1}
+{\Large Rapport provisoire -- fin du Sprint 2}
 
 \vfill                                           % pousse la suite en bas de page
 
@@ -81,7 +83,7 @@ IUT de Maubeuge -- Université Polytechnique Hauts-de-France
 Aïssa Ouameur \quad Kieran Lelong \quad Lucas Deudon \quad Brahim Haddadi
 
 \vspace{1cm}
-14 octobre 2026
+16 décembre 2026
 \end{titlepage}
 
 % ---------- Sommaire ----------
@@ -471,6 +473,183 @@ Notre vélocité est de 25. Mais l'US-01 est presque finie, il ne reste que le b
 \subsection{Sprint 3}
 
 Il restera les US-05, 14, 15 et 16, soit 10 SP.
+
+\newpage
+
+% =====================================================================
+%  7. REVIEW DU SPRINT 2
+% =====================================================================
+\section{Review du Sprint 2}
+
+\subsection{Résultats}
+
+\begin{center}
+\begin{tabular}{c p{7cm} c l}
+\rowcolor{bleu} \entete{US} & \entete{Intitulé} & \entete{SP} & \entete{Résultat} \\
+US-01 & Socle de données historisé & 13 & Validée \\
+\rowcolor{grisclair} US-07 & Déclarer une activité collective & 5 & \colorbox{yellow}{\textbf{En revue}} \\
+US-08 & Confirmer sa participation & 3 & Validée \\
+\rowcolor{grisclair} US-11 & Générer son rapport d'activités & 5 & \colorbox{yellow}{\textbf{En revue}} \\
+US-12 & Importer les enseignements (ICS) & 5 & Validée \\
+\rowcolor{grisclair} US-13 & Importer les publications (HAL) & 5 & Validée \\
+\end{tabular}
+\end{center}
+
+4 US sur 6 sont validées. Les US-07 et 11 restent dans la colonne « En revue » : le client a demandé des changements. Elles passent au Sprint 3.
+
+\subsection{Retours du client}
+
+\fcolorbox{orange}{yellow}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{
+\textbf{US-07 :} une participation refusée ou en attente ne doit pas être bloquante.\\[0.2cm]
+\textbf{US-11 :} le rapport doit aussi pouvoir être exporté en LaTeX, et les données doivent être importées dans le fichier Word du gabarit.
+}}
+
+\subsection{Ce qu'on a fait}
+
+\textbf{US-01 :} le bug du Sprint 1 est corrigé : un responsable est affiché « du groupe » ou « du département ». La base a été simplifiée : une activité collective est rangée dans la table Activite, avec une ligne pour le porteur et une ligne par membre.
+
+\textbf{US-07 :} une seule page pour déclarer une activité, individuelle ou collective. En collectif, on choisit ses collaborateurs dans une liste avec des filtres (nom, département, groupe). Seuls les personnels qui ont un IdHAL et un ORCID peuvent être choisis.
+
+\textbf{US-08 :} sur la page « Mes participations », chaque membre accepte ou refuse. Le porteur voit les réponses.
+
+\textbf{US-11 :} le rapport d'activités se télécharge en Word ou en CSV, à partir d'un gabarit HCERES.
+
+\textbf{US-12 :} import d'un fichier .ics : chaque cours devient une activité de type « Cours ». Les cours déjà importés ne sont pas ajoutés deux fois.
+
+\textbf{US-13 :} import des publications depuis l'API de HAL (en XML), grâce à l'IdHAL du personnel.
+
+\subsection{Vélocité et burndown}
+
+\begin{center}
+\begin{tabular}{l c}
+\rowcolor{bleu} \entete{Indicateur} & \entete{Valeur} \\
+SP engagés & 36 \\
+\rowcolor{grisclair} SP validés & 26 \\
+Vélocité du sprint & 26 \\
+\rowcolor{grisclair} Vélocité moyenne (Sprints 1 et 2) & 25,5 \\
+SP restants & 20 \\
+\end{tabular}
+\end{center}
+
+% Burndown : SP restants à la fin de chaque sprint (idéal en pointillés, réel en trait plein)
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.8\textwidth, height=6.5cm,
+    symbolic x coords={Début S1, Fin S1, Fin S2, Fin S3},
+    xtick=data,
+    ymin=0, ymax=80,
+    ylabel={SP restants},
+    legend pos=north east,
+    grid=major
+]
+\addplot[gray, dashed, thick, mark=o] coordinates {(Début S1,71) (Fin S1,33) (Fin S2,10) (Fin S3,0)};
+\addlegendentry{Idéal}
+\addplot[bleu, very thick, mark=*] coordinates {(Début S1,71) (Fin S1,46) (Fin S2,20)};
+\addlegendentry{Réel}
+\end{axis}
+\end{tikzpicture}
+\caption{Burndown à la fin du Sprint 2}
+\end{figure}
+
+On a 10 SP de retard sur le prévu : ce sont les US-07 et 11, restées en revue.
+
+% Vélocité : SP engagés et validés pour chaque sprint
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.8\textwidth, height=6.5cm,
+    ybar, bar width=18pt,
+    symbolic x coords={Sprint 1, Sprint 2, Sprint 3},
+    xtick=data,
+    ymin=0, ymax=45,
+    ylabel={SP},
+    nodes near coords,
+    legend pos=north east,
+    legend style={legend columns=2}
+]
+\addplot[fill=gray!40] coordinates {(Sprint 1,38) (Sprint 2,36) (Sprint 3,20)};
+\addlegendentry{Engagés}
+\addplot[fill=bleu] coordinates {(Sprint 1,25) (Sprint 2,26)};
+\addlegendentry{Validés}
+\end{axis}
+\end{tikzpicture}
+\caption{Vélocité par sprint}
+\end{figure}
+
+\subsection{Trello}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{img/trello_sprint2.png}
+\caption{Notre Trello à la fin du Sprint 2}
+\end{figure}
+
+\subsection{Rétrospective}
+
+\textbf{Ce qui a marché :}
+\begin{itemize}
+  \item toutes les US ont été faites rapidement ;
+  \item on a pris en compte les commentaires du client ;
+  \item rapidité ;
+  \item adaptabilité.
+\end{itemize}
+
+\textbf{À améliorer :}
+\begin{itemize}
+  \item l'implication de toute l'équipe ;
+  \item l'utilisation de Liquibase ;
+  \item passer plus de temps sur les tests ;
+  \item mieux comprendre les exports demandés ;
+  \item mieux identifier les acteurs de chaque US.
+\end{itemize}
+
+\newpage
+
+% =====================================================================
+%  8. PLANIFICATION DU SPRINT 3
+% =====================================================================
+\section{Planification du Sprint 3}
+
+\subsection{Objectif}
+
+Faire valider les US-07 et 11, puis gérer les campagnes de saisie et la délégation des droits.
+
+\subsection{US du sprint}
+
+\begin{center}
+\begin{tabular}{c p{6.4cm} c c p{3.6cm}}
+\rowcolor{bleu} \entete{US} & \entete{Ce que c'est} & \entete{Taille} & \entete{SP} & \entete{Qui} \\
+US-07 & Activité collective : un refus ou une attente ne bloque plus & M & 5 & Kieran \\
+\rowcolor{grisclair} US-11 & Rapport d'activités : export LaTeX et données dans le gabarit Word & M & 5 & Kieran \\
+US-05 & Déléguer ses droits & XS & 2 & Lucas \\
+\rowcolor{grisclair} US-14 & Définir et ouvrir une campagne de saisie & S & 3 & Kieran \\
+US-15 & Geler les données à la clôture d'une campagne & S & 3 & Lucas \\
+\rowcolor{grisclair} US-16 & Rouvrir une campagne clôturée & XS & 2 & Brahim \\
+\multicolumn{3}{r}{\textbf{Total}} & \textbf{20} & \\
+\end{tabular}
+\end{center}
+
+\subsection{Pourquoi 20 SP ?}
+
+Il reste 20 SP dans le backlog, et notre vélocité moyenne est de 25,5. On peut donc tout engager. De plus, les US-07 et 11 sont déjà codées : il reste seulement à corriger les retours du client.
+
+\subsection{Nouvelle US : import BibTeX}
+
+La cliente a demandé d'importer des publications depuis un fichier BibTeX. On a créé l'US-17 (taille L, 13 SP) dans le backlog. Elle est envisagée pour le Sprint 3 si le temps le permet. Elle n'est pas comptée dans les 20 SP engagés.
+
+\subsection{Ordre}
+
+\begin{enumerate}
+  \item Corriger les retours du client sur les US-07 et 11, puis les faire valider.
+  \item Faire l'US-14 : les US-15 et 16 en ont besoin.
+  \item Faire les US-15 et 16.
+  \item Finir par l'US-05.
+\end{enumerate}
+
+\newpage
 
 \section{Docker}
 
