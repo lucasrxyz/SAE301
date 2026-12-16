@@ -1,0 +1,7 @@
+# Lance le site dans un conteneur : http://localhost:8080
+# Commande : docker compose up --build
+services:
+  site:
+    build: .
+    ports:
+      - "8080:80"
