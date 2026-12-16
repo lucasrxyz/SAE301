@@ -143,18 +143,14 @@ CREATE TABLE Activite (
 --rollback DROP TABLE Activite;
 
 --changeset brahim:12
--- Campagnes de saisie avec une seule campagne ouverte à la fois
+-- Campagnes de saisie (une seule ouverte à la fois, vérifié en PHP)
 CREATE TABLE Campagne (
     id_campagne serial PRIMARY KEY,
     nom varchar(100) NOT NULL,
     date_debut DATE NOT NULL,
     date_fin DATE NOT NULL,
-    statut varchar(10) NOT NULL DEFAULT 'fermé'
-        CHECK (statut IN ('ouvert', 'fermé')),
+    statut varchar(10) NOT NULL DEFAULT 'fermé',
+    CHECK (statut IN ('ouvert', 'fermé')),
     CHECK (date_fin >= date_debut)
 );
-CREATE UNIQUE INDEX campagne_une_ouverte
-    ON Campagne (statut)
-    WHERE statut = 'ouvert';
---rollback DROP INDEX campagne_une_ouverte;
 --rollback DROP TABLE Campagne;

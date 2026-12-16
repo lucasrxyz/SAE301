@@ -140,13 +140,10 @@ CREATE TABLE Campagne (
     nom varchar(100) NOT NULL,
     date_debut DATE NOT NULL,
     date_fin DATE NOT NULL,
-    statut varchar(10) NOT NULL DEFAULT 'fermé'
-        CHECK (statut IN ('ouvert', 'fermé')),
+    statut varchar(10) NOT NULL DEFAULT 'fermé',
+    CHECK (statut IN ('ouvert', 'fermé')),
     CHECK (date_fin >= date_debut)
 );
-CREATE UNIQUE INDEX campagne_une_ouverte
-    ON Campagne (statut)
-    WHERE statut = 'ouvert';
 
 -- ===============================
 -- TABLE "Activite"
