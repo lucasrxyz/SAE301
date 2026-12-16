@@ -7,17 +7,32 @@ require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Personnel.php';
 require_once __DIR__ . '/../Model/importerBibtex.php';
 
-Droits::exiger('gerer_personnel');
+Droits::exiger('declarer_activite');
 
 $personnelModele = new Personnel($pdo);
 $bibtexModele = new ImporterBibtex($pdo);
-$personnels = $personnelModele->lister(Droits::perimetre($pdo), 'tous', '');
+$peutChoisirPersonnel = Droits::verifier('gerer_personnel');
+if ($peutChoisirPersonnel) {
+    $personnels = $personnelModele->lister(Droits::perimetre($pdo), 'tous', '');
+} else {
+    $personnel = $personnelModele->trouver($_SESSION['id_personnel']);
+    $personnels = $personnel ? [$personnel] : [];
+}
 $idsPersonnels = array_map('intval', array_column($personnels, 'id'));
-$idPersonnel = (int) ($_POST['id_personnel'] ?? 0);
+$idPersonnel = $peutChoisirPersonnel
+    ? (int) ($_POST['id_personnel'] ?? 0)
+    : (int) $_SESSION['id_personnel'];
 $erreurBibtex = '';
+$messageAucunPersonnel = $peutChoisirPersonnel
+    ? 'Aucun personnel n’est disponible pour l’import.'
+    : 'Aucun profil personnel n’est associé à votre compte.';
 $messageImport = '';
 $publicationsApercu = [];
 $nbNouvelles = 0;
+
+if (!$personnels) {
+    $erreurBibtex = $messageAucunPersonnel;
+}
 
 if (isset($_GET['importe'])) {
     $messageImport = (int) $_GET['importe'] . ' nouvelle(s) publication(s) importée(s), '
@@ -27,7 +42,9 @@ if (isset($_GET['importe'])) {
 if (isset($_POST['previsualiser'])) {
     unset($_SESSION['import_bibtex']);
 
-    if (!in_array($idPersonnel, $idsPersonnels, true)) {
+    if (!$idsPersonnels) {
+        $erreurBibtex = $messageAucunPersonnel;
+    } elseif (!in_array($idPersonnel, $idsPersonnels, true)) {
         $erreurBibtex = 'Veuillez choisir un personnel.';
     } elseif (!isset($_FILES['fichier']) || $_FILES['fichier']['error'] !== UPLOAD_ERR_OK) {
         $erreurBibtex = 'Le fichier BibTeX n’a pas pu être téléversé.';

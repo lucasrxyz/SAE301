@@ -25,11 +25,11 @@ Chaque lien ne s'affiche que si la personne a le droit correspondant.
             <li><a href="index.php?page=mesParticipations">Mes participations<?= $nbInvitations > 0 ? ' (' . $nbInvitations . ')' : '' ?></a></li>
             <li><a href="index.php?page=genererRapport">Générer mon rapport</a></li>
             <li><a href="index.php?page=importerEnseignement">Importer mes enseignements</a></li>
+            <li><a href="index.php?page=importerBibtex">Importer des publications BibTeX</a></li>
         <?php endif; ?>
         <?php if ($peutGererPersonnel): ?>
             <li><a href="index.php?page=creerCompte">Créer un compte</a></li>
             <li><a href="index.php?page=importerPublications">Importer des publications</a></li>
-            <li><a href="index.php?page=importerBibtex">Importer des publications BibTeX</a></li>
         <?php endif; ?>
         <?php if ($peutGererRoles): ?>
             <li><a href="index.php?page=gererRoles">Rôles</a></li>

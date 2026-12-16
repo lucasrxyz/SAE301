@@ -28,15 +28,20 @@ Vue : page d'import des publications BibTeX.
         <?php endif; ?>
 
         <form method="post" action="index.php?page=importerBibtex" enctype="multipart/form-data">
-            <label for="id_personnel">Personnel</label>
-            <select name="id_personnel" id="id_personnel" required>
-                <option value="">-- Choisir un personnel --</option>
+            <label for="id_personnel"><?= $peutChoisirPersonnel ? 'Personnel' : 'Votre profil' ?></label>
+            <select name="id_personnel" id="id_personnel" required <?= $peutChoisirPersonnel ? '' : 'disabled' ?>>
+                <?php if ($peutChoisirPersonnel): ?>
+                    <option value="">-- Choisir un personnel --</option>
+                <?php endif; ?>
                 <?php foreach ($personnels as $personnel): ?>
                     <option value="<?= (int) $personnel['id'] ?>" <?= $idPersonnel === (int) $personnel['id'] ? 'selected' : '' ?>>
                         <?= htmlspecialchars($personnel['prenom'] . ' ' . $personnel['nom']) ?>
                     </option>
                 <?php endforeach; ?>
             </select>
+            <?php if (!$peutChoisirPersonnel): ?>
+                <input type="hidden" name="id_personnel" value="<?= $idPersonnel ?>">
+            <?php endif; ?>
             <label for="fichier">Fichier BibTeX (5 Mo maximum)</label>
             <input type="file" name="fichier" id="fichier" accept=".bib" required>
             <button type="submit" name="previsualiser" value="1">Prévisualiser</button>
