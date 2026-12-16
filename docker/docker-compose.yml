@@ -1,0 +1,10 @@
+# Lance le site dans un conteneur : http://localhost:8080
+# Commande, depuis le dossier docker : docker compose up --build
+services:
+  site:
+    build:
+      # Le projet entier (dossier au-dessus) est copié dans l'image
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8080:80"

@@ -480,6 +480,8 @@ Docker permet de lancer le site sur n'importe quel PC, sans installer PHP ni Apa
 
 \subsection{Les fichiers}
 
+Les fichiers Docker sont rangés dans le dossier \texttt{docker/} du projet.
+
 % verbatim : affiche le texte tel quel, avec une police à chasse fixe
 \textbf{Dockerfile} : construit l'image du site (PHP 8.3, Apache et l'extension PostgreSQL).
 
@@ -490,17 +492,19 @@ RUN docker-php-ext-install pdo_pgsql
 COPY . /var/www/html/
 \end{verbatim}
 
-\textbf{docker-compose.yml} : lance le conteneur et le rend accessible sur le port 8080.
+\textbf{docker-compose.yml} : lance le conteneur et le rend accessible sur le port 8080. \texttt{context: ..} veut dire que tout le projet, le dossier au-dessus, est copié dans l'image.
 
 \begin{verbatim}
 services:
   site:
-    build: .
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
     ports:
       - "8080:80"
 \end{verbatim}
 
-\textbf{.dockerignore} : liste les fichiers à ne pas mettre dans l'image, dont \texttt{liquibase.properties}, qui contient un mot de passe.
+\textbf{Dockerfile.dockerignore} : liste les fichiers à ne pas mettre dans l'image, dont \texttt{liquibase.properties}, qui contient un mot de passe.
 
 \begin{verbatim}
 .git
@@ -512,9 +516,10 @@ liquibase.properties
 
 \subsection{Lancer le site}
 
-Depuis le dossier du projet :
+Depuis le dossier \texttt{docker} du projet :
 
 \begin{verbatim}
+cd docker
 docker compose up --build
 \end{verbatim}
 
