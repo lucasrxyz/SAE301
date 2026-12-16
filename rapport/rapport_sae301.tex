@@ -118,6 +118,7 @@ PHP / PostgreSQL & Langage et base de données du site (sans JavaScript) \\
 \rowcolor{grisclair} Supabase & Hébergement de la base de données \\
 Alwaysdata & Hébergement du site \\
 \rowcolor{grisclair} Moqups & Maquettes des pages \\
+Docker & Lancer le site dans un conteneur, sur n'importe quel PC \\
 \end{tabular}
 \end{center}
 
@@ -470,5 +471,62 @@ Notre vélocité est de 25. Mais l'US-01 est presque finie, il ne reste que le b
 \subsection{Sprint 3}
 
 Il restera les US-05, 14, 15 et 16, soit 10 SP.
+
+\section{Docker}
+
+\subsection{Pourquoi}
+
+Docker permet de lancer le site sur n'importe quel PC, sans installer PHP ni Apache : tout est dans un conteneur. Le site dans le conteneur utilise la même base Supabase que le site en ligne.
+
+\subsection{Les fichiers}
+
+Les fichiers Docker sont rangés dans le dossier \texttt{docker/} du projet.
+
+% verbatim : affiche le texte tel quel, avec une police à chasse fixe
+\textbf{Dockerfile} : construit l'image du site (PHP 8.3, Apache et l'extension PostgreSQL).
+
+\begin{verbatim}
+FROM php:8.3-apache
+RUN apt-get update && apt-get install -y libpq-dev
+RUN docker-php-ext-install pdo_pgsql
+COPY . /var/www/html/
+\end{verbatim}
+
+\textbf{docker-compose.yml} : lance le conteneur et le rend accessible sur le port 8080. \texttt{context: ..} veut dire que tout le projet, le dossier au-dessus, est copié dans l'image.
+
+\begin{verbatim}
+services:
+  site:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8080:80"
+\end{verbatim}
+
+\textbf{Dockerfile.dockerignore} : liste les fichiers à ne pas mettre dans l'image, dont \texttt{liquibase.properties}, qui contient un mot de passe.
+
+\begin{verbatim}
+.git
+.idea
+rapport
+liquibase_libs
+liquibase.properties
+\end{verbatim}
+
+\subsection{Lancer le site}
+
+Depuis le dossier \texttt{docker} du projet :
+
+\begin{verbatim}
+cd docker
+docker compose up --build
+\end{verbatim}
+
+Le site est ensuite disponible sur \texttt{http://localhost:8080}.
+
+\subsection{Limite}
+
+Le conteneur tourne seulement en local : Alwaysdata ne permet pas d'utiliser Docker. Le site en ligne reste donc sur Alwaysdata.
 
 \end{document}

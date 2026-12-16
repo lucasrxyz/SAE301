@@ -1,0 +1,5 @@
+.git
+.idea
+rapport
+liquibase_libs
+liquibase.properties
