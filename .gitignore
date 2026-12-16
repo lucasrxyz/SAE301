@@ -22,3 +22,7 @@
 Model/config.php
 liquibase.properties
 liquibase_libs/
+
+# Bibliothèques installées par Composer (PHPUnit)
+/vendor/
+/.phpunit.result.cache
