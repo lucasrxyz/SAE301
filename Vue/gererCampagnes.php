@@ -3,6 +3,11 @@
 Vue : création et gestion des campagnes de saisie.
 */
 
+$libellesAction = [
+    'ouverture' => 'Ouverture',
+    'fermeture' => 'Fermeture',
+    'reouverture' => 'Réouverture'
+];
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -52,20 +57,63 @@ Vue : création et gestion des campagnes de saisie.
                             <th>Période de référence</th>
                             <th>Statut</th>
                             <th>Action</th>
+                            <th>Historique</th>
                         </tr>
                         <?php foreach ($campagnes as $campagne): ?>
+                            <?php
+                            $estOuverte = $campagne['statut'] === Campagne::OUVERTE;
+                            $estCloturee = !$estOuverte && (int) $campagne['deja_cloturee'] === 1;
+                            $journal = $journaux[$campagne['id_campagne']] ?? [];
+                            ?>
                             <tr>
                                 <td><?= htmlspecialchars($campagne['nom']) ?></td>
                                 <td><?= date('d/m/Y', strtotime($campagne['date_debut'])) ?> – <?= date('d/m/Y', strtotime($campagne['date_fin'])) ?></td>
-                                <td><?= $campagne['statut'] === Campagne::OUVERTE ? 'Ouverte' : 'Fermée' ?></td>
+                                <td><?= $estOuverte ? 'Ouverte' : ($estCloturee ? 'Clôturée' : 'Fermée') ?></td>
                                 <td>
-                                    <form action="index.php?page=gererCampagnes" method="post">
-                                        <input type="hidden" name="id_campagne" value="<?= (int) $campagne['id_campagne'] ?>">
-                                        <input type="hidden" name="statut" value="<?= $campagne['statut'] === Campagne::OUVERTE ? Campagne::FERMEE : Campagne::OUVERTE ?>">
-                                        <button type="submit" name="changer_statut" value="1">
-                                            <?= $campagne['statut'] === Campagne::OUVERTE ? 'Fermer' : 'Ouvrir' ?>
-                                        </button>
-                                    </form>
+                                    <?php if ($estOuverte): ?>
+                                        <form action="index.php?page=gererCampagnes" method="post">
+                                            <input type="hidden" name="id_campagne" value="<?= (int) $campagne['id_campagne'] ?>">
+                                            <input type="hidden" name="statut" value="<?= Campagne::FERMEE ?>">
+                                            <button type="submit" name="changer_statut" value="1">Fermer</button>
+                                        </form>
+                                    <?php elseif (!$estCloturee): ?>
+                                        <form action="index.php?page=gererCampagnes" method="post">
+                                            <input type="hidden" name="id_campagne" value="<?= (int) $campagne['id_campagne'] ?>">
+                                            <input type="hidden" name="statut" value="<?= Campagne::OUVERTE ?>">
+                                            <button type="submit" name="changer_statut" value="1">Ouvrir</button>
+                                        </form>
+                                    <?php elseif ($peutRouvrir): ?>
+                                        <form action="index.php?page=gererCampagnes" method="post">
+                                            <input type="hidden" name="id_campagne" value="<?= (int) $campagne['id_campagne'] ?>">
+                                            <textarea name="motif" maxlength="500" rows="2" required
+                                                      placeholder="Motif de la réouverture (ex. correction exceptionnelle)"></textarea>
+                                            <button type="submit" name="rouvrir" value="1"
+                                                    onclick="return confirm('Rouvrir cette campagne clôturée ?');">Rouvrir</button>
+                                        </form>
+                                    <?php else: ?>
+                                        –
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <?php if ($journal): ?>
+                                        <details>
+                                            <summary><?= count($journal) ?> action(s)</summary>
+                                            <ul>
+                                                <?php foreach ($journal as $ligne): ?>
+                                                    <li>
+                                                        <?= date('d/m/Y H:i', strtotime($ligne['date_action'])) ?>
+                                                        – <?= htmlspecialchars($libellesAction[$ligne['action']] ?? $ligne['action']) ?>
+                                                        par <?= htmlspecialchars($ligne['prenom'] . ' ' . $ligne['nom']) ?>
+                                                        <?php if ($ligne['motif'] !== null && $ligne['motif'] !== ''): ?>
+                                                            (motif : <?= htmlspecialchars($ligne['motif']) ?>)
+                                                        <?php endif; ?>
+                                                    </li>
+                                                <?php endforeach; ?>
+                                            </ul>
+                                        </details>
+                                    <?php else: ?>
+                                        –
+                                    <?php endif; ?>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

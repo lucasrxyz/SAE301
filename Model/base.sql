@@ -5,6 +5,7 @@ DROP TABLE IF EXISTS Activite_Champ CASCADE;
 DROP TABLE IF EXISTS TypeActivite_Champ CASCADE;
 DROP TABLE IF EXISTS Activite CASCADE;
 DROP TABLE IF EXISTS Campagne CASCADE;
+DROP TABLE IF EXISTS Campagne_Journal CASCADE;
 DROP TABLE IF EXISTS TypeActivite CASCADE;
 DROP TABLE IF EXISTS Rattachement CASCADE;
 DROP TABLE IF EXISTS Groupe CASCADE;
@@ -144,7 +145,16 @@ CREATE TABLE Campagne (
     CHECK (statut IN ('ouvert', 'fermé')),
     CHECK (date_fin >= date_debut)
 );
-
+CREATE TABLE Campagne_Journal (
+    id serial PRIMARY KEY,
+    id_campagne INT NOT NULL REFERENCES Campagne(id_campagne),
+    id_compte INT NOT NULL REFERENCES Compte(id_compte),
+    action varchar(20) NOT NULL
+        CHECK (action IN ('ouverture', 'fermeture', 'reouverture')),
+    motif TEXT,
+    date_action TIMESTAMP NOT NULL DEFAULT NOW(),
+    CHECK (action <> 'reouverture' OR (motif IS NOT NULL AND motif <> ''))
+);
 -- ===============================
 -- TABLE "Activite"
 -- ===============================

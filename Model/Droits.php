@@ -49,6 +49,11 @@ class Droits
             return $niveau == 0;
         }
 
+        // Rouvrir une campagne clôturée : administrateur fonctionnel seulement
+        if ($action === 'rouvrir_campagne') {
+            return $niveau == 1;
+        }
+
         return false;
     }
 
