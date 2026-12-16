@@ -75,7 +75,7 @@ CREATE TABLE Compte_Role (
 );
 --rollback DROP TABLE Compte_Role;
 
---changeset aissa:7
+--changeset kieran:7
 -- Départements du laboratoire
 CREATE TABLE Departement (
     id_departement serial PRIMARY KEY,
@@ -86,7 +86,7 @@ CREATE TABLE Departement (
 );
 --rollback DROP TABLE Departement;
 
---changeset aissa:8
+--changeset kieran:8
 -- Groupes, chacun dans un département
 CREATE TABLE Groupe (
     id_groupe serial PRIMARY KEY,
@@ -98,7 +98,7 @@ CREATE TABLE Groupe (
 );
 --rollback DROP TABLE Groupe;
 
---changeset lucas:9
+--changeset kieran:9
 -- Rattachement d'un personnel à un groupe ou un département
 CREATE TABLE Rattachement (
     id serial PRIMARY KEY,
@@ -115,7 +115,7 @@ CREATE TABLE Rattachement (
 );
 --rollback DROP TABLE Rattachement;
 
---changeset aissa:10
+--changeset kieran:10
 -- Types d'activité, rangés par catégorie
 CREATE TABLE TypeActivite (
     id_type serial PRIMARY KEY,
@@ -124,7 +124,7 @@ CREATE TABLE TypeActivite (
 );
 --rollback DROP TABLE TypeActivite;
 
---changeset aissa:11
+--changeset kieran:11
 -- Activités (individuelles, ou collectives avec un porteur et des membres)
 CREATE TABLE Activite (
     id_activite serial PRIMARY KEY,
