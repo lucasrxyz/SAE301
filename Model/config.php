@@ -1,7 +1,7 @@
 <?php
 /*
 Rôle : configuration de la base de données.
-Crée la connexion $pdo vers Supabase et la fonction formaterDate() utilisée partout.
+Crée la connexion $pdo vers Supabase (ou vers la base locale dans Docker) et la fonction formaterDate() utilisée partout.
 */
 
 // Adresse et informations de connexion à la base Supabase
@@ -10,22 +10,33 @@ $port = '5432';
 $dbname = 'postgres';
 $password = 'Aqwzsxed59330';
 
-// Teste si l'adresse directe répond (elle ne marche qu'en IPv6)
-$testIpv6 = @fsockopen($hoteDirect, 5432, $codeErreur, $messageErreur, 1);
+// Le chiffrement SSL est obligatoire pour Supabase
+$ssl = 'require';
 
-// Si elle répond on l'utilise, sinon on passe par le pooler de Supabase
-if ($testIpv6) {
-    fclose($testIpv6);
-    $host = $hoteDirect;
-    $user = 'postgres';
+// Dans Docker, docker-compose.yml donne DB_HOST : on utilise la base locale du conteneur
+if (getenv('DB_HOST')) {
+    $host = getenv('DB_HOST');
+    $user = getenv('DB_USER');
+    $password = getenv('DB_PASSWORD');
+    $ssl = 'disable';
 } else {
-    $host = 'aws-1-eu-west-3.pooler.supabase.com';
-    $user = 'postgres.juleatlpngxjdveccilz';
+    // Teste si l'adresse directe répond (elle ne marche qu'en IPv6)
+    $testIpv6 = @fsockopen($hoteDirect, 5432, $codeErreur, $messageErreur, 1);
+
+    // Si elle répond on l'utilise, sinon on passe par le pooler de Supabase
+    if ($testIpv6) {
+        fclose($testIpv6);
+        $host = $hoteDirect;
+        $user = 'postgres';
+    } else {
+        $host = 'aws-1-eu-west-3.pooler.supabase.com';
+        $user = 'postgres.juleatlpngxjdveccilz';
+    }
 }
 
 // Ouvre la connexion : $pdo sert ensuite à faire toutes les requêtes
 $pdo = new PDO(
-    "pgsql:host=$host;port=$port;dbname=$dbname;sslmode=require",
+    "pgsql:host=$host;port=$port;dbname=$dbname;sslmode=$ssl",
     $user,
     $password,
     [
