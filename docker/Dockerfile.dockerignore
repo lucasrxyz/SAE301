@@ -3,3 +3,5 @@
 rapport
 liquibase_libs
 liquibase.properties
+vendor
+tests
