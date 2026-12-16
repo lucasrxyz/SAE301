@@ -6,7 +6,7 @@ Rôle : présentateur de la gestion des campagnes de saisie.
 require __DIR__ . '/verifierconnexion.php';
 require_once __DIR__ . '/../Model/Campagne.php';
 
-Droits::exiger('gerer_roles');
+Droits::exiger('gerer_personnel');
 
 $campagneModele = new Campagne($pdo);
 $erreurCampagne = '';
