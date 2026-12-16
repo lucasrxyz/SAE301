@@ -476,7 +476,7 @@ Il restera les US-05, 14, 15 et 16, soit 10 SP.
 
 \subsection{Pourquoi}
 
-Docker permet de lancer le site sur n'importe quel PC, sans installer PHP ni Apache : tout est dans un conteneur. Le site dans le conteneur utilise la même base Supabase que le site en ligne.
+Docker permet de lancer le site sur n'importe quel PC, sans installer PHP, Apache ni PostgreSQL. On utilise deux conteneurs : un pour le site, un pour la base. La base du conteneur est remplie avec \texttt{base.sql} : on peut donc tester sans toucher à la base Supabase de l'équipe.
 
 \subsection{Les fichiers}
 
@@ -492,7 +492,15 @@ RUN docker-php-ext-install pdo_pgsql
 COPY . /var/www/html/
 \end{verbatim}
 
-\textbf{docker-compose.yml} : lance le conteneur et le rend accessible sur le port 8080. \texttt{context: ..} veut dire que tout le projet, le dossier au-dessus, est copié dans l'image.
+\textbf{docker-compose.yml} : lance les deux conteneurs.
+
+\begin{itemize}
+  \item \texttt{site} : construit avec le Dockerfile, accessible sur le port 8080. \texttt{context: ..} veut dire que tout le projet, le dossier au-dessus, est copié dans l'image.
+  \item \texttt{base} : PostgreSQL 16. Au premier lancement, il exécute \texttt{base.sql}, ce qui crée les tables et les données de test.
+  \item \texttt{environment} : donne au site l'adresse et le mot de passe de la base locale.
+  \item \texttt{restart: unless-stopped} : le conteneur redémarre tout seul s'il s'arrête.
+  \item \texttt{depends\_on} : la base démarre avant le site.
+\end{itemize}
 
 \begin{verbatim}
 services:
@@ -500,8 +508,36 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
+    container_name: sae301-site
+    restart: unless-stopped
     ports:
       - "8080:80"
+    environment:
+      DB_HOST: base
+      DB_USER: postgres
+      DB_PASSWORD: sae301
+    depends_on:
+      - base
+
+  base:
+    image: postgres:16
+    container_name: sae301-base
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: sae301
+    volumes:
+      - ../Model/base.sql:/docker-entrypoint-initdb.d/base.sql:ro
+\end{verbatim}
+
+\textbf{Model/config.php} : quand la variable \texttt{DB\_HOST} existe, c'est-à-dire dans Docker, le site se connecte à la base du conteneur, sans SSL. Sinon, il se connecte à Supabase comme avant.
+
+\begin{verbatim}
+if (getenv('DB_HOST')) {
+    $host = getenv('DB_HOST');
+    $user = getenv('DB_USER');
+    $password = getenv('DB_PASSWORD');
+    $ssl = 'disable';
+}
 \end{verbatim}
 
 \textbf{Dockerfile.dockerignore} : liste les fichiers à ne pas mettre dans l'image, dont \texttt{liquibase.properties}, qui contient un mot de passe.
@@ -523,7 +559,7 @@ cd docker
 docker compose up --build
 \end{verbatim}
 
-Le site est ensuite disponible sur \texttt{http://localhost:8080}.
+Le site est ensuite disponible sur \texttt{http://localhost:8080}, avec les comptes de test de \texttt{base.sql}.
 
 \subsection{Limite}
 

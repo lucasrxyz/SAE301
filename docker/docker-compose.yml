@@ -1,10 +1,33 @@
-# Lance le site dans un conteneur : http://localhost:8080
+# Lance le site et sa base dans deux conteneurs : http://localhost:8080
 # Commande, depuis le dossier docker : docker compose up --build
 services:
+
+  # Le site : PHP + Apache
   site:
     build:
       # Le projet entier (dossier au-dessus) est copié dans l'image
       context: ..
       dockerfile: docker/Dockerfile
+    container_name: sae301-site
+    # Redémarre tout seul s'il s'arrête (sauf si on l'arrête nous-mêmes)
+    restart: unless-stopped
     ports:
       - "8080:80"
+    # Lu par Model/config.php : avec DB_HOST, le site utilise la base locale
+    environment:
+      DB_HOST: base
+      DB_USER: postgres
+      DB_PASSWORD: sae301
+    # Démarre la base avant le site
+    depends_on:
+      - base
+
+  # La base : PostgreSQL, remplie avec base.sql au premier lancement
+  base:
+    image: postgres:16
+    container_name: sae301-base
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: sae301
+    volumes:
+      - ../Model/base.sql:/docker-entrypoint-initdb.d/base.sql:ro
